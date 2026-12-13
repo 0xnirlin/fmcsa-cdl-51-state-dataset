@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>51-State CDL Exam Rule &amp; PSI Checker (2025-2026)</title>
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --card: #131822;
+      --card2: #192130;
+      --border: #263244;
+      --text: #f3f5f8;
+      --muted: #9aa7ba;
+      --amber: #ffb020;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --orange: #f97316;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 680px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: #11161f;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+    .stat-val.green { color: var(--green); }
+    .stat-val.blue { color: var(--blue); }
+    .stat-val.orange { color: var(--orange); }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .search {
+      flex: 1 1 240px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: rgba(255, 176, 32, 0.14);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .detail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      position: sticky;
+      top: 16px;
+    }
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .detail-title {
+      margin: 0;
+      font-size: 20px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill-modernized { background: rgba(16, 185, 129, 0.18); color: var(--green); }
+    .pill-hybrid { background: rgba(56, 189, 248, 0.18); color: var(--blue); }
+    .pill-legacy { background: rgba(249, 115, 22, 0.18); color: var(--orange); }
+    .kv-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .kv {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .kv-k {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .kv-v {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .note-box {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #dce4ef;
+      margin-bottom: 12px;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: var(--card2);
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tbody tr {
+      cursor: pointer;
+    }
+    tbody tr:hover, tbody tr.selected {
+      background: rgba(255, 176, 32, 0.08);
+    }
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--amber);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>51-State CDL Exam Rule &amp; PSI Checker (2025-2026)</h1>
+        <p class="sub">
+          Compare AAMVA Modernized (11M/12M) vs. Hybrid vs. Legacy CDL skills standards, 55 vs. 60 PSI low-air warning floors, static leak checks, wheel chocks, and unmarked memory aid permissions across all 50 states + D.C.
+        </p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://cdlblitz.com/air-brakes/" target="_blank" rel="noopener">60fps Air-Brake Simulator</a>
+        <a class="btn btn-secondary" href="https://cdlblitz.com/states/" target="_blank" rel="noopener">Full CDLBlitz State Guides</a>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-val green">42</div>
+        <div class="stat-lbl">Modernized 11M/12M (incl. OK Mar 2025)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val blue">4</div>
+        <div class="stat-lbl">Hybrid Split Sites (AZ, CA, CO, NJ)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val orange">5</div>
+        <div class="stat-lbl">Legacy Sec 11/12 (AK, KY, LA, NH, NY)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">45 vs. 6</div>
+        <div class="stat-lbl">55 PSI vs. 60 PSI Low-Air Warning</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="Search state name, code (e.g. TX, CA, OH, OK), or quirk..." aria-label="Search jurisdictions" />
+      <div class="filters">
+        <button type="button" class="chip active" data-filter="all">All (51)</button>
+        <button type="button" class="chip" data-filter="modernized">Modernized (42)</button>
+        <button type="button" class="chip" data-filter="hybrid">Hybrid (4)</button>
+        <button type="button" class="chip" data-filter="legacy">Legacy (5)</button>
+        <button type="button" class="chip" data-filter="psi60">60 PSI (6)</button>
+        <button type="button" class="chip" data-filter="kwaiver">School Bus K-Waiver (15)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <aside class="detail-card" id="detail-card"></aside>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Adoption</th>
+              <th>Low-Air PSI</th>
+              <th>Static Leak</th>
+              <th>Memory Aid</th>
+              <th>Chocks</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        Dataset: CC-BY-4.0 compiled by CDLBlitz. Practice live drills at
+        <a href="https://cdlblitz.com/air-brakes/" target="_blank" rel="noopener">cdlblitz.com/air-brakes/</a>
+        and view full state checklists at
+        <a href="https://cdlblitz.com/states/" target="_blank" rel="noopener">cdlblitz.com/states/</a>.
+      </p>
+      <p>
+        Disclaimer: Independent study reference. Not an FMCSA Training Provider Registry (TPR) registered ELDT provider (49 CFR &sect; 380.703). Not affiliated with FMCSA, U.S. DOT, AAMVA, or any State DMV/SDLA.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const STATES = [{"code": "AL", "slug": "alabama", "name": "Alabama", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Transitioned to Modernized Section 11M/12M in July 2025 statewide.", "englishOnlySkillsNote": ""}, {"code": "AK", "slug": "alaska", "name": "Alaska", "adoption": "legacy", "defaultExamMode": "legacy", "lowAirWarningPsi": 60, "requireStaticLeak": true, "chocksMandatory": false, "memoryAidAllowed": false, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Flagged as Legacy / late transition — confirm Section 11 vs 11M with your local Alaska DMV office.", "englishOnlySkillsNote": ""}, {"code": "AZ", "slug": "arizona", "name": "Arizona", "adoption": "hybrid", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "HYBRID: ADOT MVD and 3rd-party sites run BOTH Traditional (11/12) and Modernized (11M/12M). Verify your scheduled pad.", "englishOnlySkillsNote": ""}, {"code": "AR", "slug": "arkansas", "name": "Arkansas", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Uses AAMVA Modernized 11M/12M skills checklists at Arkansas State Police testing sites.", "englishOnlySkillsNote": ""}, {"code": "CA", "slug": "california", "name": "California", "adoption": "hybrid", "defaultExamMode": "modernized", "lowAirWarningPsi": 60, "requireStaticLeak": true, "chocksMandatory": true, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "state-specials", "siteQuirkNote": "HYBRID: 22 of 25 DMV CDL sites use Modernized 11M/12M; 3 sites (* incl. Santa Teresa/San Jose) use Legacy. Mandatory 15 hrs BTW & 3-attempt CLP cap.", "englishOnlySkillsNote": ""}, {"code": "CO", "slug": "colorado", "name": "Colorado", "adoption": "hybrid", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "HYBRID: Official Colorado manual publishes both Sections 11/12 and 11M/12M. Confirm version with your 3rd-party tester.", "englishOnlySkillsNote": ""}, {"code": "CT", "slug": "connecticut", "name": "Connecticut", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Follows AAMVA Modernized 11M/12M format with unmarked checklist permitted during inspection.", "englishOnlySkillsNote": ""}, {"code": "DE", "slug": "delaware", "name": "Delaware", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Uses AAMVA Modernized 11M/12M streamlined Vehicle Inspection and 4-maneuver Backing suite.", "englishOnlySkillsNote": ""}, {"code": "DC", "slug": "district-of-columbia", "name": "District of Columbia", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "DC DMV skills exams follow federal AAMVA Modernized 11M/12M criteria.", "englishOnlySkillsNote": ""}, {"code": "FL", "slug": "florida", "name": "Florida", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "state-specials", "siteQuirkNote": "FLHSMV Modernized 11M/12M across heavy 3rd-party tester network; opts into School Bus Under-the-Hood K-Waiver.", "englishOnlySkillsNote": "Florida enforces English-only CDL knowledge and skills testing effective Feb 6, 2026 (no interpreters or translated exam screens)."}, {"code": "GA", "slug": "georgia", "name": "Georgia", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "100% statewide Modernized 11M/12M transition complete via GA DDS; strict 4-part air-brake auto-fail grading.", "englishOnlySkillsNote": ""}, {"code": "HI", "slug": "hawaii", "name": "Hawaii", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "County CDL examiners follow AAMVA Modernized 11M/12M criteria; verify island scheduling rules early.", "englishOnlySkillsNote": ""}, {"code": "ID", "slug": "idaho", "name": "Idaho", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "ITD third-party skills examiners administer the Modernized 11M/12M format.", "englishOnlySkillsNote": ""}, {"code": "IL", "slug": "illinois", "name": "Illinois", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "Modernized statewide Sept 1, 2024 via IL Secretary of State. Parallel park replaced by 4 Modernized 12M maneuvers.", "englishOnlySkillsNote": ""}, {"code": "IN", "slug": "indiana", "name": "Indiana", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "Indiana BMV third-party testing pads use Modernized Section 11M/12M.", "englishOnlySkillsNote": ""}, {"code": "IA", "slug": "iowa", "name": "Iowa", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "Iowa DOT administers Modernized 11M/12M with unmarked AAMVA checklist allowed.", "englishOnlySkillsNote": ""}, {"code": "KS", "slug": "kansas", "name": "Kansas", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Kansas DMV skills testing follows AAMVA Modernized 11M/12M checklists.", "englishOnlySkillsNote": ""}, {"code": "KY", "slug": "kentucky", "name": "Kentucky", "adoption": "legacy", "defaultExamMode": "legacy", "lowAirWarningPsi": 60, "requireStaticLeak": true, "chocksMandatory": false, "memoryAidAllowed": false, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Flagged as Legacy / late transition — drill Legacy Form A/B/C/Full (belts, slack adjusters, 60 PSI) and verify KSP testing site.", "englishOnlySkillsNote": ""}, {"code": "LA", "slug": "louisiana", "name": "Louisiana", "adoption": "legacy", "defaultExamMode": "legacy", "lowAirWarningPsi": 60, "requireStaticLeak": true, "chocksMandatory": false, "memoryAidAllowed": false, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Flagged as Legacy / late transition — prepare for Legacy Section 11/12 including Parallel/Alley Dock and 60 PSI warning threshold.", "englishOnlySkillsNote": ""}, {"code": "ME", "slug": "maine", "name": "Maine", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Maine BMV uses Modernized 11M/12M skills exam standards.", "englishOnlySkillsNote": ""}, {"code": "MD", "slug": "maryland", "name": "Maryland", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Original FMCSA/AAMVA 2022 Modernization pilot state; MVA runs Modernized 11M/12M.", "englishOnlySkillsNote": ""}, {"code": "MA", "slug": "massachusetts", "name": "Massachusetts", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "MassDOT RMV administers Modernized 11M/12M checklists; sponsor requirement applies for road test.", "englishOnlySkillsNote": ""}, {"code": "MI", "slug": "michigan", "name": "Michigan", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "MDOS CARS digital CSTIMS score sheets use Modernized 11M/12M including Oct 2025 u-bolts & tandem release checks.", "englishOnlySkillsNote": ""}, {"code": "MN", "slug": "minnesota", "name": "Minnesota", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Minnesota DVS uses AAMVA Modernized 11M/12M skills checklists.", "englishOnlySkillsNote": ""}, {"code": "MS", "slug": "mississippi", "name": "Mississippi", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Mississippi DPS administers Modernized 11M/12M exams.", "englishOnlySkillsNote": ""}, {"code": "MO", "slug": "missouri", "name": "Missouri", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "Missouri State Highway Patrol & 3rd-party sites run Modernized 11M/12M.", "englishOnlySkillsNote": ""}, {"code": "MT", "slug": "montana", "name": "Montana", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Montana MVD uses Modernized 11M/12M skills format.", "englishOnlySkillsNote": ""}, {"code": "NE", "slug": "nebraska", "name": "Nebraska", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Nebraska DMV runs AAMVA Modernized 11M/12M statewide.", "englishOnlySkillsNote": ""}, {"code": "NV", "slug": "nevada", "name": "Nevada", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Nevada DMV administers Modernized 11M/12M skills exams.", "englishOnlySkillsNote": ""}, {"code": "NH", "slug": "new-hampshire", "name": "New Hampshire", "adoption": "legacy", "defaultExamMode": "legacy", "lowAirWarningPsi": 60, "requireStaticLeak": true, "chocksMandatory": false, "memoryAidAllowed": false, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Early pilot participant but flagged mixed/legacy in 2026 national tracking — confirm Sec 11 vs 11M with NH DMV before exam day.", "englishOnlySkillsNote": ""}, {"code": "NJ", "slug": "new-jersey", "name": "New Jersey", "adoption": "hybrid", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "HYBRID: NJMVC announced 11M/12M adoption but site rollout remains mixed — confirm Modernized vs Legacy for your assigned pad.", "englishOnlySkillsNote": ""}, {"code": "NM", "slug": "new-mexico", "name": "New Mexico", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "New Mexico MVD third-party examiners use Modernized 11M/12M.", "englishOnlySkillsNote": ""}, {"code": "NY", "slug": "new-york", "name": "New York", "adoption": "legacy", "defaultExamMode": "legacy", "lowAirWarningPsi": 60, "requireStaticLeak": true, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "state-specials", "siteQuirkNote": "CONFIRMED LEGACY (CDL-10 rev. 11/25): Uses Form A/B/C/Full, 60 PSI low-air warning, belts, slack adjusters, drive shaft & exhaust. Clean Sec 11.7 zone diagram permitted. Opts into School Bus K-Waiver; NY M/W endorsements.", "englishOnlySkillsNote": ""}, {"code": "NC", "slug": "north-carolina", "name": "North Carolina", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "NCDOT phased rollout complete across DMV & college 3rd-party sites; electronic FMCSA Medical Registry required (no paper MCSA-5876).", "englishOnlySkillsNote": ""}, {"code": "ND", "slug": "north-dakota", "name": "North Dakota", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "NDDOT uses Modernized Section 11M/12M statewide.", "englishOnlySkillsNote": ""}, {"code": "OH", "slug": "ohio", "name": "Ohio", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": 30, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "STRICT 30-MINUTE TIME LIMIT enforced on Ohio BMV Vehicle Inspection test! Uses Modernized 11M/12M statewide.", "englishOnlySkillsNote": ""}, {"code": "OK", "slug": "oklahoma", "name": "Oklahoma", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Service Oklahoma launched AAMVA Modernized Section 11M/12M statewide on March 27, 2025 (unmarked memory aid permitted, 55 PSI low-air warning threshold).", "englishOnlySkillsNote": ""}, {"code": "OR", "slug": "oregon", "name": "Oregon", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Oregon DMV third-party examiners administer Modernized 11M/12M.", "englishOnlySkillsNote": ""}, {"code": "PA", "slug": "pennsylvania", "name": "Pennsylvania", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "Clean 100% statewide Modernized 11M/12M cutover Aug 28, 2023 across all PennDOT & 3rd-party sites. Opts into School Bus K-Waiver.", "englishOnlySkillsNote": ""}, {"code": "RI", "slug": "rhode-island", "name": "Rhode Island", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "RI DMV administers Modernized 11M/12M skills exams.", "englishOnlySkillsNote": ""}, {"code": "SC", "slug": "south-carolina", "name": "South Carolina", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "SCDMV and certified third-party pads run Modernized 11M/12M.", "englishOnlySkillsNote": ""}, {"code": "SD", "slug": "south-dakota", "name": "South Dakota", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "South Dakota DPS runs Modernized 11M/12M statewide.", "englishOnlySkillsNote": ""}, {"code": "TN", "slug": "tennessee", "name": "Tennessee", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "Tennessee Dept. of Safety administers Modernized 11M/12M; opts into School Bus K-Waiver.", "englishOnlySkillsNote": ""}, {"code": "TX", "slug": "texas", "name": "Texas", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "state-specials", "siteQuirkNote": "Modernized 11M/12M statewide since Sept 1, 2024 (verify if testing at small rural DPS holdouts like Del Rio or Wichita Falls). MUST pass TX Section 14 Special Requirements written test FIRST. Opts into School Bus K-Waiver.", "englishOnlySkillsNote": "Texas enforces English proficiency during CDL skills testing per 49 CFR § 383.133 (English-only knowledge & skills administration)."}, {"code": "UT", "slug": "utah", "name": "Utah", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Utah DLD uses Modernized 11M/12M skills checklists.", "englishOnlySkillsNote": ""}, {"code": "VT", "slug": "vermont", "name": "Vermont", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "Vermont DMV uses Modernized 11M/12M skills criteria.", "englishOnlySkillsNote": ""}, {"code": "VA", "slug": "virginia", "name": "Virginia", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "Original FMCSA/AAMVA 2022 pilot state; Virginia DMV administers Modernized 11M/12M statewide.", "englishOnlySkillsNote": ""}, {"code": "WA", "slug": "washington", "name": "Washington", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": true, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "WA DOL uses verbatim AAMVA Section 11M/12M supplement with strict 3-points-of-contact and wheel-chock enforcement.", "englishOnlySkillsNote": ""}, {"code": "WV", "slug": "west-virginia", "name": "West Virginia", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "WV DMV skills examiners administer Modernized 11M/12M.", "englishOnlySkillsNote": ""}, {"code": "WI", "slug": "wisconsin", "name": "Wisconsin", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": true, "writtenSpecialExamId": "", "siteQuirkNote": "WisDOT publishes the Oct 2025 AAMVA checklist revision (u-bolts & tandem release included). Unmarked checklist permitted.", "englishOnlySkillsNote": ""}, {"code": "WY", "slug": "wyoming", "name": "Wyoming", "adoption": "modernized", "defaultExamMode": "modernized", "lowAirWarningPsi": 55, "requireStaticLeak": false, "chocksMandatory": false, "memoryAidAllowed": true, "timeLimitMinutes": null, "schoolBusKWaiverAvailable": false, "writtenSpecialExamId": "", "siteQuirkNote": "WYDOT administers Modernized 11M/12M skills exams.", "englishOnlySkillsNote": ""}];
+    let activeFilter = 'all';
+    let searchTerm = '';
+    let selectedCode = 'TX';
+
+    const rowsEl = document.getElementById('rows');
+    const detailEl = document.getElementById('detail-card');
+    const searchEl = document.getElementById('search');
+    const chips = Array.from(document.querySelectorAll('.chip'));
+
+    function matchesFilter(s) {
+      if (activeFilter === 'modernized' && s.adoption !== 'modernized') return false;
+      if (activeFilter === 'hybrid' && s.adoption !== 'hybrid') return false;
+      if (activeFilter === 'legacy' && s.adoption !== 'legacy') return false;
+      if (activeFilter === 'psi60' && s.lowAirWarningPsi !== 60) return false;
+      if (activeFilter === 'kwaiver' && !s.schoolBusKWaiverAvailable) return false;
+      if (searchTerm) {
+        const q = searchTerm.toLowerCase();
+        const hay = `${s.code} ${s.name} ${s.adoption} ${s.siteQuirkNote} ${s.englishOnlySkillsNote || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderDetail(s) {
+      if (!s) {
+        detailEl.innerHTML = '<p class="sub">No jurisdiction matched your filter.</p>';
+        return;
+      }
+      const pillClass = `pill pill-${s.adoption}`;
+      const stateUrl = `https://cdlblitz.com/states/${s.slug}/`;
+      const extraEnglish = s.englishOnlySkillsNote
+        ? `<div class="note-box"><strong>English Testing Rule:</strong> ${s.englishOnlySkillsNote}</div>`
+        : '';
+      detailEl.innerHTML = `
+        <div class="detail-head">
+          <h2 class="detail-title">${s.name} (${s.code})</h2>
+          <span class="${pillClass}">${s.adoption}</span>
+        </div>
+        <div class="kv-list">
+          <div class="kv"><div class="kv-k">Low-Air Warning</div><div class="kv-v">${s.lowAirWarningPsi} PSI</div></div>
+          <div class="kv"><div class="kv-k">Default Mode</div><div class="kv-v">${s.defaultExamMode === 'modernized' ? '11M / 12M' : 'Sec 11 / 12'}</div></div>
+          <div class="kv"><div class="kv-k">Static Leak Test</div><div class="kv-v">${s.requireStaticLeak ? 'Required (60s)' : 'Not Required'}</div></div>
+          <div class="kv"><div class="kv-k">Memory Aid</div><div class="kv-v">${s.memoryAidAllowed ? 'Allowed' : 'Disallowed'}</div></div>
+          <div class="kv"><div class="kv-k">Wheel Chocks</div><div class="kv-v">${s.chocksMandatory ? 'Mandatory' : 'Standard'}</div></div>
+          <div class="kv"><div class="kv-k">Pre-Trip Timer</div><div class="kv-v">${s.timeLimitMinutes ? s.timeLimitMinutes + ' min' : 'Untimed'}</div></div>
+        </div>
+        <div class="note-box">${s.siteQuirkNote}</div>
+        ${extraEnglish}
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://cdlblitz.com/air-brakes/" target="_blank" rel="noopener">Practice ${s.lowAirWarningPsi} PSI Drill</a>
+          <a class="btn btn-secondary" href="${stateUrl}" target="_blank" rel="noopener">${s.code} Checklist</a>
+        </div>
+      `;
+    }
+
+    function render() {
+      const filtered = STATES.filter(matchesFilter);
+      if (!filtered.some((s) => s.code === selectedCode) && filtered.length > 0) {
+        selectedCode = filtered[0].code;
+      }
+      rowsEl.innerHTML = '';
+      filtered.forEach((s) => {
+        const tr = document.createElement('tr');
+        if (s.code === selectedCode) tr.className = 'selected';
+        tr.innerHTML = `
+          <td><strong>${s.name}</strong> (${s.code})</td>
+          <td><span class="pill pill-${s.adoption}">${s.adoption}</span></td>
+          <td>${s.lowAirWarningPsi} PSI</td>
+          <td>${s.requireStaticLeak ? 'Yes' : 'No'}</td>
+          <td>${s.memoryAidAllowed ? 'Allowed' : 'No'}</td>
+          <td>${s.chocksMandatory ? 'Mandatory' : 'Standard'}</td>
+        `;
+        tr.addEventListener('click', () => {
+          selectedCode = s.code;
+          render();
+        });
+        rowsEl.appendChild(tr);
+      });
+      const current = filtered.find((s) => s.code === selectedCode) || filtered[0];
+      renderDetail(current);
+    }
+
+    chips.forEach((c) => {
+      c.addEventListener('click', () => {
+        activeFilter = c.dataset.filter;
+        chips.forEach((b) => b.classList.toggle('active', b === c));
+        render();
+      });
+    });
+
+    searchEl.addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
