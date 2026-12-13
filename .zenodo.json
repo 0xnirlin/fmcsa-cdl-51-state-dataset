@@ -1,0 +1,39 @@
+{
+  "title": "2025-2026 U.S. 51-Jurisdiction CDL Exam Rules & Air-Brake PSI Dataset (AAMVA Modernized 11M/12M vs. Legacy)",
+  "upload_type": "dataset",
+  "description": "Open CC-BY-4.0 dataset comparing AAMVA Modernized (11M/12M) vs. Legacy (Section 11/12) commercial driver license skills standards, 55 vs. 60 PSI low-air warning thresholds, static leak mandates, wheel chock requirements, timed inspection windows, and School Bus K-Waivers across all 50 U.S. states and D.C. (42 Modernized / 4 Hybrid / 5 Legacy after Oklahoma's March 27, 2025 launch). Interactive directory and simulators: https://cdlblitz.com/states/ and https://cdlblitz.com/modernized-vs-legacy/. Independent study reference; not an FMCSA TPR ELDT provider (49 CFR § 380.703).",
+  "creators": [
+    {
+      "name": "CDLBlitz Research",
+      "affiliation": "CDLBlitz (https://cdlblitz.com/)"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "CDL",
+    "FMCSA",
+    "AAMVA Modernized 11M",
+    "AAMVA 12M",
+    "Commercial Driver License",
+    "Air Brakes PSI",
+    "Transportation Safety",
+    "Open Dataset"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://cdlblitz.com/modernized-vs-legacy/",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-technicalnote"
+    },
+    {
+      "identifier": "https://cdlblitz.com/states/",
+      "relation": "isReferencedBy",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/spaces/ahmadduggu/cdl-51-state-rules-checker",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

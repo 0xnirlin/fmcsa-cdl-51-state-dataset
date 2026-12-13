@@ -6,7 +6,7 @@ colorTo: green
 sdk: static
 pinned: false
 license: cc-by-4.0
-short_description: Interactive 51-jurisdiction AAMVA Modernized (11M/12M) vs. Legacy CDL rules and 55/60 PSI air-brake checker.
+short_description: 51-State CDL Modernized 11M/12M & Air-Brake PSI Checker
 ---
 
 # 51-State CDL Exam Rule & PSI Checker
